@@ -44,7 +44,7 @@ let flatChart; const flat = (why) => { if (!$(".c-tag").length) flatChart?.();
 };
 
 async function start() {
-  const stats = await (await fetch("/landing-stats.json")).json(); flatChart = () => createChartUI(sections[CHART], stats, {});
+  const stats = await (await fetch("./landing-stats.json")).json(); flatChart = () => createChartUI(sections[CHART], stats, {});
   $("[data-total]").forEach((n) => (n.textContent = new Intl.NumberFormat("ru-RU").format(stats.total_bloggers))); $("[data-date]").forEach((n) => (n.textContent = stats.report_date.split("-").reverse().join(".")));
   $("#table")[0].innerHTML = stats.months.map((m, i) => `<tr><th scope="row">${m}</th><td>${pct(stats.organic[i])}</td><td>${pct(stats.ad[i])}</td></tr>`).join("");
   const probe = document.createElement("canvas").getContext("webgl2"); if (!probe || params.has("flat")) return flat("нет WebGL 2");

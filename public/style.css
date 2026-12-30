@@ -1,6 +1,6 @@
-@font-face{font-family:"Vecta Brand";font-weight:400;font-display:swap;src:url(/fonts/brand-tt-hoves-pro-regular.woff2) format("woff2")}
-@font-face{font-family:"Vecta Brand";font-weight:500;font-display:swap;src:url(/fonts/brand-tt-hoves-pro-medium.woff2) format("woff2")}
-@font-face{font-family:"Vecta Display";font-display:swap;src:url(/fonts/brand-big-druto-display.woff2) format("woff2");unicode-range:U+20,U+25,U+2B-2E,U+30-39,U+A0,U+2212}
+@font-face{font-family:"Vecta Brand";font-weight:400;font-display:swap;src:url(./fonts/brand-tt-hoves-pro-regular.woff2) format("woff2")}
+@font-face{font-family:"Vecta Brand";font-weight:500;font-display:swap;src:url(./fonts/brand-tt-hoves-pro-medium.woff2) format("woff2")}
+@font-face{font-family:"Vecta Display";font-display:swap;src:url(./fonts/brand-big-druto-display.woff2) format("woff2");unicode-range:U+20,U+25,U+2B-2E,U+30-39,U+A0,U+2212}
 /* Дорожка прокрутки меняет цвет вместе с фоном html: иначе Chrome её не перекрашивает. */
 :root{--bg:#0D1215;--track:var(--bg);--thumb:#6d767b;--ink:#fff;--soft:#b3b8bb;--faint:#8d9498;--pad:clamp(20px,5.55vw,96px);background:var(--bg);overflow-x:clip;scroll-behavior:auto}
 :root[data-tone=light]{--ink:#0D1215;--soft:#474e53;--faint:#5d656a}
@@ -29,9 +29,9 @@ h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
 [data-part=form]{height:170vh}[data-part=tunnel]{height:440vh}[data-part=chart]{height:230vh}
 }
 /* Без 3D: обычная страница с картинкой и таблицей. */
-[data-flat] #scene,[data-flat] #marks,[data-flat] .unit{display:none}[data-flat] #poster{display:block;position:absolute;height:100vh;background:url(/poster.webp) 100% 50%/cover no-repeat}[data-flat] [data-part]:not([data-part=noise],[data-part=finale]){height:auto;padding:12vh var(--pad)}[data-flat] .copy{position:static;width:auto;max-width:640px;translate:none!important}[data-flat] [data-part=noise]{padding:30vh var(--pad) 0}[data-flat] .copy>*,[data-flat] .w>span{opacity:1!important;transform:none!important}[data-flat] #products p{display:block}
+[data-flat] #scene,[data-flat] #marks,[data-flat] .unit{display:none}[data-flat] #poster{display:block;position:absolute;height:100vh;background:url(./poster.webp) 100% 50%/cover no-repeat}[data-flat] [data-part]:not([data-part=noise],[data-part=finale]){height:auto;padding:12vh var(--pad)}[data-flat] .copy{position:static;width:auto;max-width:640px;translate:none!important}[data-flat] [data-part=noise]{padding:30vh var(--pad) 0}[data-flat] .copy>*,[data-flat] .w>span{opacity:1!important;transform:none!important}[data-flat] #products p{display:block}
 [data-flat] .sr{position:static;width:auto;height:auto;clip-path:none;margin-top:32px;border-spacing:0;text-align:left}[data-flat] .sr caption{text-align:left;font-weight:500}[data-flat] .sr :is(th,td){padding:8px 40px 8px 0;font-weight:400}
-@media(max-width:760px){[data-flat] #poster{background-image:url(/poster-m.webp)}[data-flat] [data-part=noise]{padding-top:92px}}
+@media(max-width:760px){[data-flat] #poster{background-image:url(./poster-m.webp)}[data-flat] [data-part=noise]{padding-top:92px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;transition-delay:0s!important}#scene{transition:opacity .16s!important}}
 /* Без слова из пластин подвал — обычный блок: сцена и закреплённый текст уезжают вместе с последней частью. */
 :root:not([data-word-live],[data-flat]) :is(#scene,#marks,[data-part=product] .copy){translate:0 var(--lift,0)}
