@@ -1,0 +1,25 @@
+/* Часть 5. Призыв и подвал — одна сцена. .fin даёт запас прокрутки на сборку слова, .fin-in прижат к низу окна. */
+.fin{position:relative;z-index:2;color:#fff;font:400 16px/1.5 "Vecta Brand",Arial,sans-serif}
+.fin-in{padding:clamp(40px,7.2vh,88px) var(--pad) clamp(24px,3.6vh,40px)}
+:root:not([data-word-live]) .fin{background:#0D1215}
+/* .fin накрывает последний экран предыдущей части: слово и подвал стоят на месте, пока та уезжает вверх. */
+[data-word-live] .fin{margin-top:-100vh;pointer-events:none}
+[data-word-live] .fin:after{content:"";display:block;height:190vh}
+[data-word-live] .fin-in{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column}
+[data-word-live] footer{flex:1;display:flex;flex-direction:column}[data-word-live] .fin-word{margin-top:auto}
+[data-word-live] :is(.fin-call,.fin-cols,.fin-legal){opacity:0;transition:opacity .5s}
+[data-word-live] :is(.fin[data-show="1"],.fin[data-show="2"],.fin[data-show="3"]) .fin-call,[data-word-live] :is(.fin[data-show="2"],.fin[data-show="3"]) .fin-cols,[data-word-live] .fin[data-show="3"] .fin-legal,[data-word-live] :is(.fin-call,.fin-cols,.fin-legal):focus-within{opacity:1;pointer-events:auto}
+[data-word-live] .fin-logo{visibility:hidden}
+.fin-call{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px 40px}.fin section{padding:0}
+.fin-call h2{font-size:clamp(34px,4.3vw,76px);max-width:11em}
+.fin-call p{color:#b3b8bb}.fin-call .button{margin-top:16px}
+.fin-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:32px;margin-top:clamp(28px,5.6vh,72px)}
+.fin nav{display:block;margin:0}
+.fin h3{margin:0 0 10px;font:500 16px/1.5 "Vecta Brand",Arial,sans-serif;letter-spacing:0}
+.fin nav a{display:block;width:fit-content;padding:3px 0;color:#d5d8da}
+.fin :is(nav,.fin-legal,.fin-cols) a:hover{color:#fff;text-decoration:underline;text-decoration-color:#c02536;text-decoration-thickness:2px;text-underline-offset:6px}
+.fin-up{display:inline-flex;gap:16px;height:fit-content}.fin-up svg{width:22px;height:22px;transform:rotate(-90deg)}
+.fin-word{aspect-ratio:1000/300;margin-top:clamp(24px,4.6vh,64px)}[data-word-live] .fin-cols{margin-bottom:clamp(24px,4.6vh,64px)}.fin-logo{display:block;width:100%;height:100%}
+.fin-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(20px,3.4vh,48px);font-size:14px;color:#b3b8bb}.fin-legal div{display:flex;flex-wrap:wrap;gap:8px 24px}
+@media(max-width:760px){.fin-in{padding-block:72px 28px}.fin-call{display:block}.fin-call h2{font-size:38px}.fin-call p{margin-top:14px}.fin-call .button{width:100%;justify-content:space-between}
+.fin-cols{grid-template-columns:1fr 1fr;gap:32px 20px;margin-top:56px}.fin nav a,.fin-up{padding:8px 0}.fin-word{margin-top:52px}.fin-legal{margin-top:36px}.fin-legal a{padding:6px 0}}

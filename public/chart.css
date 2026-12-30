@@ -1,0 +1,13 @@
+/* Часть 4: график ER. Подписи — HTML поверх сцены. */
+[data-part=chart] h2{max-width:6.6em;font-size:clamp(34px,4.6vw,76px)}[data-part=chart] .lead{max-width:22em}
+.c-big{display:flex;gap:40px;margin:30px 0 0}.c-big dt{display:flex;align-items:center;gap:8px;font-size:16px}.c-big dt:before{content:"";width:18px;height:5px;border-radius:2px;background:#a81a29}.c-big .ad dt:before{background:#1b2329}
+.c-big dd{margin:6px 0 0;min-width:2.5em;font:clamp(42px,3.9vw,64px)/1 "Vecta Display","Vecta Brand",Arial;letter-spacing:.02em}
+.chart-marks{position:fixed;inset:0;height:100lvh;pointer-events:none;opacity:0}.chart-marks.show{opacity:1}
+.chart-marks span{position:absolute;left:0;top:0;white-space:nowrap;line-height:1;opacity:0;transition:opacity .25s}.chart-marks span.in{opacity:1}
+.c-tag{font-size:17px;font-weight:500;color:#0D1215}.c-tag.organic{color:#961924}.c-month{font-size:16px;font-weight:500;color:#0D1215;background:rgb(255 255 255/.82);padding:5px 8px;border-radius:4px;transition:opacity .25s,background .2s,color .2s}
+.chart-marks.has span.in:not(.on){opacity:.38}.c-month.on{background:#0D1215;color:#fff}.c-tag.on{font-size:21px}
+.chart-pad{position:fixed;left:36vw;right:0;top:20vh;bottom:0;touch-action:pan-y;outline-offset:-10px;color:#0D1215}.chart-pad[hidden]{display:none}
+@media(min-width:761px) and (max-width:1100px){.c-big{gap:24px}[data-part=chart] .copy{width:33vw;font-size:16px}[data-part=chart] .small{font-size:14px}}
+@media(max-width:760px){.c-big{margin-top:14px;gap:32px}.c-big dt{font-size:14px}.c-big dd{font-size:38px;margin-top:3px}.c-tag{font-size:13px}.c-tag.on{font-size:15px}.c-month{font-size:13px;padding:4px 6px}.chart-pad{left:0;top:52vh}[data-part=chart] h2{font-size:34px}}
+[data-flat] :is(.chart-marks,.chart-pad){display:none}
+[data-flat] .c-big .ad dt:before{background:#8d9498}

@@ -1,0 +1,47 @@
+@font-face{font-family:"Vecta Brand";font-weight:400;font-display:swap;src:url(/fonts/brand-tt-hoves-pro-regular.woff2) format("woff2")}
+@font-face{font-family:"Vecta Brand";font-weight:500;font-display:swap;src:url(/fonts/brand-tt-hoves-pro-medium.woff2) format("woff2")}
+@font-face{font-family:"Vecta Display";font-display:swap;src:url(/fonts/brand-big-druto-display.woff2) format("woff2");unicode-range:U+20,U+25,U+2B-2E,U+30-39,U+A0,U+2212}
+/* Дорожка прокрутки меняет цвет вместе с фоном html: иначе Chrome её не перекрашивает. */
+:root{--bg:#0D1215;--track:var(--bg);--thumb:#6d767b;--ink:#fff;--soft:#b3b8bb;--faint:#8d9498;--pad:clamp(20px,5.55vw,96px);background:var(--bg);overflow-x:clip;scroll-behavior:auto}
+:root[data-tone=light]{--ink:#0D1215;--soft:#474e53;--faint:#5d656a}
+html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-track{background:var(--track)}html::-webkit-scrollbar-thumb{background:var(--thumb);border-radius:4px;border:2px solid var(--track)}html::-webkit-scrollbar-thumb:hover{background:#961924}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:var(--thumb) var(--track)}}
+*{box-sizing:border-box;margin:0}body{font:400 18px/1.5 "Vecta Brand",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}ul,ol{list-style:none;padding:0}
+#scene,#poster,#marks{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;pointer-events:none}#scene{z-index:0;opacity:0;transition:opacity .9s}#scene.ready{opacity:1}#poster{display:none}
+#marks{z-index:1;opacity:0;transition:opacity .25s}#marks.on{opacity:1}#marks span{position:absolute;left:0;top:0;white-space:nowrap}.mark{font:400 25px/1 "Vecta Display","Vecta Brand",Arial;letter-spacing:.035em;color:#0D1215}.mark.ad{color:#961924}.month{font-size:15px;line-height:1;color:#fff;background:#0D1215;border-radius:4px;padding:6px 9px 7px}
+header{position:absolute;z-index:3;inset:0 0 auto;display:flex;align-items:center;gap:36px;padding:26px var(--pad);font-size:15px}.logo svg{display:block;width:124px}nav{display:flex;gap:30px;margin-left:16px}.login{margin-left:auto}header a:hover{opacity:.7}
+main{position:relative;z-index:2}
+[data-part=noise]{height:100vh}[data-part=form]{height:200vh}[data-part=tunnel]{height:480vh}[data-part=chart]{height:250vh}
+.copy{position:fixed;left:var(--pad);top:50vh;width:min(560px,41vw);translate:0 -50%;pointer-events:none}.in .copy{pointer-events:auto}
+[data-part=noise] .copy{width:47vw}[data-part=tunnel] .copy,[data-part=chart] .copy,[data-part=product] .copy{top:13vh;translate:none}
+h1,h2{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}h1{font-size:clamp(38px,4.75vw,84px)}h2{font-size:clamp(34px,4.1vw,72px)}
+.lead{margin-top:24px;max-width:27em;color:var(--soft)}.markets{margin-top:16px;color:var(--ink)}
+.button{display:inline-flex;align-items:center;gap:32px;margin-top:32px;padding:17px 22px;border-radius:6px;background:#961924;color:#fff;font-weight:500;font-size:16px;transition:background .2s}.button svg{width:24px;transition:transform .25s}.button:hover{background:#ac2030}.button:hover svg{transform:translateX(5px)}
+.note{margin-top:28px;font-size:13px;color:var(--faint)}.small{margin-top:20px;font-size:15px;color:var(--soft)}
+/* Смена текста: старый быстро уходит вверх под маску, новый сразу поднимается снизу. */
+.w{display:inline-block;overflow:clip;padding:.08em .05em .16em 0;margin:-.08em -.05em -.16em 0}.w>span{display:inline-block;transform:translateY(125%);opacity:0;transition:transform .22s ease-in,opacity .18s}.in .w>span{transform:none;opacity:1;transition:transform .7s cubic-bezier(.2,.8,.2,1) calc(120ms + var(--i)*35ms),opacity .1s calc(120ms + var(--i)*35ms)}
+.copy>:not([data-words]){opacity:0;transform:translateY(14px);transition:opacity .16s,transform .2s,background .2s}.in .copy>:not([data-words]){opacity:1;transform:none;transition:opacity .5s .26s,transform .7s .26s cubic-bezier(.2,.8,.2,1),background .2s}
+.legend{display:flex;gap:26px;margin-top:28px}.legend li:before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;background:#fff;box-shadow:0 1px 4px #0d121566;margin-right:10px;vertical-align:-1px}.legend li+li:before{background:#961924}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.skip{position:absolute;z-index:9;left:-999px}.skip:focus{left:16px;top:16px;background:#fff;color:#0D1215;padding:10px}
+@media(min-width:761px) and (max-height:760px){#products li{padding:7px 0}.copy{font-size:16px}h2{font-size:clamp(32px,3.4vw,52px)}}
+@media(max-width:760px){body{font-size:16px}header{padding-block:20px}nav{display:none}.logo svg{width:100px}.copy,[data-part] .copy{top:92px;translate:none;width:calc(100vw - 2*var(--pad))}[data-part]:not([data-part=noise]) .copy{top:56px}.lead{margin-top:14px}.markets{margin-top:10px}.button{margin-top:20px;gap:20px}.note{margin-top:14px;font-size:12px}
+[data-part=form]{height:170vh}[data-part=tunnel]{height:440vh}[data-part=chart]{height:230vh}
+}
+/* Без 3D: обычная страница с картинкой и таблицей. */
+[data-flat] #scene,[data-flat] #marks,[data-flat] .unit{display:none}[data-flat] #poster{display:block;position:absolute;height:100vh;background:url(/poster.webp) 100% 50%/cover no-repeat}[data-flat] [data-part]:not([data-part=noise],[data-part=finale]){height:auto;padding:12vh var(--pad)}[data-flat] .copy{position:static;width:auto;max-width:640px;translate:none!important}[data-flat] [data-part=noise]{padding:30vh var(--pad) 0}[data-flat] .copy>*,[data-flat] .w>span{opacity:1!important;transform:none!important}[data-flat] #products p{display:block}
+[data-flat] .sr{position:static;width:auto;height:auto;clip-path:none;margin-top:32px;border-spacing:0;text-align:left}[data-flat] .sr caption{text-align:left;font-weight:500}[data-flat] .sr :is(th,td){padding:8px 40px 8px 0;font-weight:400}
+@media(max-width:760px){[data-flat] #poster{background-image:url(/poster-m.webp)}[data-flat] [data-part=noise]{padding-top:92px}}
+@media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;transition-delay:0s!important}#scene{transition:opacity .16s!important}}
+/* Без слова из пластин подвал — обычный блок: сцена и закреплённый текст уезжают вместе с последней частью. */
+:root:not([data-word-live],[data-flat]) :is(#scene,#marks,[data-part=product] .copy){translate:0 var(--lift,0)}
+/* Свет в конце тоннеля и подложка под его текстом. */
+body:before{content:"";position:fixed;inset:0;height:100lvh;z-index:-1;pointer-events:none;opacity:var(--ba,0);background:radial-gradient(circle at var(--bx,70%) var(--by,50%),#eceded 0,rgb(226 227 228/.86) calc(var(--br,0px)*.3),rgb(226 227 228/.28) calc(var(--br,0px)*.65),transparent var(--br,0px))}
+/* При броске прокрутки сцена догоняет: белый текст концовки ждёт тёмного фона. */
+.fin-in{transition:opacity .2s}:root[data-word-live][data-tone=light] .fin-in{opacity:0}
+/* Слова в тоннеле: по центру, размер и видимость ставит tunnel/words.js. */
+[data-part=tunnel] .stick{position:fixed;inset:0;height:100vh;overflow:clip;pointer-events:none;opacity:0;transition:opacity .18s}[data-part=tunnel].in .stick{opacity:1}
+#filters li,#title{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;visibility:hidden;opacity:0}
+#filters li{font-weight:500;font-size:clamp(64px,12vw,220px);line-height:1;letter-spacing:-.045em;color:#fff;padding-bottom:.08em;text-shadow:0 0 .1em rgb(13 18 21/.55),0 0 .4em rgb(13 18 21/.6)}
+#title{padding-inline:var(--pad);color:#0D1215}#title:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1180px,170vw);height:640px;translate:-50% -50%;background:radial-gradient(closest-side,var(--bg) 45%,transparent)}#title h2{font-size:clamp(44px,7.2vw,132px);max-width:9.5em}#title .lead{color:#1d2428;font-weight:500;font-size:clamp(18px,1.75vw,30px);line-height:1.4;max-width:26em}
+[data-flat] [data-part=tunnel] .stick{position:static;height:auto;opacity:1;max-width:640px}[data-flat] #filters{display:flex;flex-wrap:wrap;gap:6px 28px;margin-bottom:22px}[data-flat] :is(#filters li,#title){position:static;display:block;visibility:visible!important;opacity:1!important;transform:none!important;justify-items:start;text-align:left;padding:0;color:#fff;text-shadow:none}[data-flat] #filters li{font-size:22px;letter-spacing:0;line-height:1.3}[data-flat] #title:before{display:none}[data-flat] #title h2{font-size:clamp(34px,4.1vw,72px)}[data-flat] #title .lead{color:var(--soft);font-size:18px;font-weight:400}
