@@ -1,7 +1,7 @@
 import { place as placeWords } from "./tunnel/words.js";
 import { createChartUI } from "./chart/ui.js";
 import { FOOTER_TEXT, bindFooterFocus, footerScroll, footerSlot, setFooterWord } from "./finale/footer.js";
-import { createProduct, sectionAt, stopOf } from "./product/product.js";
+import { TEXT_FROM, createProduct, sectionAt, stopOf } from "./product/product.js";
 // Страница: прокрутка → g (номер части + прогресс), смена текстов, подписи графика, сторож качества. Сцена подгружается отдельным файлом после текста.
 const $ = (q, r = document) => [...r.querySelectorAll(q)], root = document.documentElement, params = new URLSearchParams(location.search), force = params.has("force");
 const clamp = (x) => Math.min(1, Math.max(0, x));
@@ -10,7 +10,7 @@ const pct = (v) => (v == null ? "нет данных" : `${v.toFixed(2).replace(
 const sections = $("[data-part]"), canvas = $("#scene")[0], marks = $("#marks")[0], filters = $("#filters li"), title = $("#title")[0], last = sections.length - 1, fin = sections[last];
 const stillWord = reduced || mobile; // слово из пластин — только на большом экране с движением, иначе в подвале обычный SVG
 // Ход части, на котором виден её текст: на входе в тоннель и на вылете к графику поле сначала освобождается.
-const SHOWN = { form: [0, mobile ? 0.97 : 0.9], tunnel: [0, 0.985], chart: [0.045, 1] };
+const SHOWN = { form: [0, mobile ? 0.97 : 0.9], tunnel: [0, 0.985], chart: [0.045, 1], product: [reduced ? 0 : TEXT_FROM, 1 + FOOTER_TEXT] };
 let starts = [], end = 1, tone = 0;
 function measure() {
   const vh = innerHeight; starts = sections.map((n, i) => (i ? n.getBoundingClientRect().top + scrollY - vh * (i === last ? (stillWord ? 0.4 : 0) : 0.5) : 0)); end = Math.max(root.scrollHeight - vh, starts[last] + 1);
@@ -35,7 +35,7 @@ function shine({ x, y, k }) { // свет в конце тоннеля: пятн
 for (const n of $("[data-words]")) { let i = 0; n.replaceChildren(...n.textContent.trim().split(/[ \n]+/).flatMap((w) => { const o = document.createElement("span"), x = document.createElement("span"); o.className = "w"; x.textContent = w; x.style.setProperty("--i", i++); o.append(x); return [o, " "]; })); }
 bindFooterFocus(fin); measure(); text(at(scrollY)); addEventListener("scroll", () => text(at(scrollY)), { passive: true });
 // С клавиатуры: ссылка из скрытого текста прокручивает к своей части.
-addEventListener("focusin", (e) => { const n = e.target.closest?.("[data-part]"); if (n && n !== fin && !n.classList.contains("in")) n.scrollIntoView(); });
+addEventListener("focusin", (e) => { const n = e.target.closest?.("[data-part]"); if (n && n !== fin && !n.classList.contains("in")) { if (n === sections[PRODUCT] && !root.dataset.flat) scrollTo({ top: yOf(PRODUCT + stopOf(Number(n.dataset.on))), behavior: "instant" }); else n.scrollIntoView(); } });
 let flatChart; const flat = (why) => { if (!$(".c-tag").length) flatChart?.();
   // Вёрстка без сцены короче. Опорный элемент остаётся на том же месте экрана, поэтому прокрутка не прыгает.
   const k = Math.floor(at(scrollY)), hold = scrollY > 8 ? (fin.getBoundingClientRect().top < innerHeight * 0.5 ? $("[data-word-slot]")[0] : $("h2", sections[k])[0]) : null, was = hold?.getBoundingClientRect().top;
